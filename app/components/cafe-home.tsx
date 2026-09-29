@@ -42,8 +42,8 @@ export default function CafeHome() {
       <section aria-labelledby="about-title" className="about-section reference-about" id="about">
         <div className="reference-about__heading"><h2 id="about-title">More Than Just Coffee</h2><p>Good things to stay for.</p></div>
         <div className="reference-about__cards">
-          <Link className="reference-about-card" href="/order"><Image alt="Cheesecake selection" height={1041} sizes="(max-width: 760px) 70vw, 28vw" src="/images/cheesecake-poster.png" width={936} /><div><strong>Cheese Cake</strong><span>Rich, creamy, and perfectly sweetour cheesecake is the perfect treat for any coffee moment.</span></div></Link>
-          <Link className="reference-about-card" href="/order"><Image alt="Creamy pasta selection" height={1041} sizes="(max-width: 760px) 70vw, 28vw" src="/images/pasta-poster.png" width={936} /><div><strong>Creamy Pasta</strong><span>Indulge in our creamy, savory pasta, tossed in a rich and flavorful sauce with every bite.</span></div></Link>
+          <Link className="reference-about-card" href="/order"><Image alt="Cheesecake selection" height={1041} sizes="(max-width: 760px) 70vw, 28vw" src="/images/pasta-poster.png" width={936} /><div><strong>Cheese Cake</strong><span>Rich, creamy, and perfectly sweetour cheesecake is the perfect treat for any coffee moment.</span></div></Link>
+          <Link className="reference-about-card" href="/order"><Image alt="Creamy pasta selection" height={1041} sizes="(max-width: 760px) 70vw, 28vw" src="/images/cheesecake-poster.png" width={936} /><div><strong>Creamy Pasta</strong><span>Indulge in our creamy, savory pasta, tossed in a rich and flavorful sauce with every bite.</span></div></Link>
         </div>
         <Link className="reference-about__link" href="/order">Explore the full menu <ArrowRight aria-hidden="true" size={16} /></Link>
       </section>
