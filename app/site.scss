@@ -260,7 +260,7 @@ button { color: inherit; }
 .reference-menu__heading h2, .reference-about__heading h2 { margin: 0; color: #3d2417; font-family: Georgia, serif; font-size: clamp(32px, 4vw, 43px); font-weight: 700; line-height: 1; }
 .reference-menu__heading p { margin: 8px 0 0; color: rgba(61,36,23,.75); font-family: Georgia, serif; font-size: 14px; font-style: italic; }
 .reference-drinks { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; max-width: 1080px; margin: 37px auto 26px; }
-.reference-drink { position: relative; display: block; aspect-ratio: .88; overflow: hidden; border-radius: 15px; background: #66502f; box-shadow: 0 13px 18px rgba(47,34,24,.16); transition: transform .3s ease, box-shadow .3s ease; }
+.reference-drink { position: relative; display: block; aspect-ratio: .88; overflow: hidden; border-radius: 30px; background: #66502f; box-shadow: 0 13px 18px rgba(47,34,24,.16); transition: transform .3s ease, box-shadow .3s ease; }
 .reference-drink:hover { transform: translateY(-8px) rotate(-1deg); box-shadow: 0 20px 24px rgba(47,34,24,.24); }
 .reference-drink img { z-index: 1; object-fit: contain; padding: 11px; mix-blend-mode: multiply; transition: transform .45s ease; }
 .reference-drink:hover img { transform: scale(1.08); }
@@ -297,7 +297,7 @@ button { color: inherit; }
   .reference-menu__heading h2 { font-size: 31px; }
   .reference-menu__heading p { font-size: 12px; }
   .reference-drinks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; margin-top: 27px; }
-  .reference-drink { border-radius: 12px; }
+  .reference-drink { border-radius: 30px; }
   .reference-drink strong { font-size: 10px; }
   .reference-menu__copy { grid-template-columns: 1fr; gap: 13px; margin-top: 28px; font-size: 12px; }
   .about-section.reference-about { padding: 42px 20px 48px; }
@@ -314,7 +314,7 @@ button { color: inherit; }
 .reference-drinks--strip:hover > img { transform: scale(1.015); }
 .reference-drinks--strip .reference-drink__arrow { opacity: 0; }
 .reference-drinks--strip:hover .reference-drink__arrow { opacity: 1; }
-.reference-drink { background: transparent; border-radius: 0; }
+.reference-drink { background: transparent; border-radius: 30px; }
 .reference-drink__image { z-index: 1; object-fit: contain; transition: transform .45s ease; }
 .reference-drink:hover .reference-drink__image { transform: scale(1.04); }
 .reference-drink > .reference-drink__arrow { z-index: 2; }
