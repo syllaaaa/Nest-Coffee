@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { FaFacebookF, FaInstagram } from "react-icons/fa6";
 import SiteHeader from "./site-header";
 
 export default function CafeHome() {
@@ -39,19 +40,46 @@ export default function CafeHome() {
         <div className="reference-menu__copy"><p>This is one of the coffees we&apos;re most proud to share with you. We created it with the kind of flavour we personally love - smooth, comforting, and just the right amount of sweetness.</p><p>It&apos;s become a favorite among our customers, and honestly, we understand why. Every cup is made with care, hoping it becomes part of your own little coffee moment.</p></div>
       </section>
 
-      <section aria-labelledby="about-title" className="about-section reference-about" id="about">
-        <div className="reference-about__heading"><h2 id="about-title">More Than Just Coffee</h2><p>Good things to stay for.</p></div>
-        <div className="reference-about__cards">
-          <Link className="reference-about-card" href="/order"><Image alt="Cheesecake selection" height={1041} sizes="(max-width: 760px) 70vw, 28vw" src="/images/pasta-poster.png" width={936} /><div><strong>Cheese Cake</strong><span>Rich, creamy, and perfectly sweetour cheesecake is the perfect treat for any coffee moment.</span></div></Link>
-          <Link className="reference-about-card" href="/order"><Image alt="Creamy pasta selection" height={1041} sizes="(max-width: 760px) 70vw, 28vw" src="/images/cheesecake-poster.png" width={936} /><div><strong>Creamy Pasta</strong><span>Indulge in our creamy, savory pasta, tossed in a rich and flavorful sauce with every bite.</span></div></Link>
+      <section aria-labelledby="food-highlights-title" className="food-highlights">
+        <div className="food-highlights__heading">
+          <h2 id="food-highlights-title">More Than Just Coffee</h2>
         </div>
-        <Link className="reference-about__link" href="/order">Explore the full menu <ArrowRight aria-hidden="true" size={16} /></Link>
+        <div className="food-highlights__grid">
+          <article className="food-feature">
+            <Link aria-label="Explore cheesecake menu" className="food-feature__image" href="/order">
+              <Image alt="Deja Brew cheesecake poster featuring cheesecake slices" height={1041} sizes="(max-width: 760px) 100vw, 40vw" src="/images/cheesecake-poster.png" width={936} />
+            </Link>
+            <h3>Cheese Cake</h3>
+            <p>Rich, creamy, and perfectly sweet, our cheesecake is the perfect treat for any coffee moment.</p>
+          </article>
+          <article className="food-feature">
+            <Link aria-label="Explore pasta menu" className="food-feature__image" href="/order">
+              <Image alt="Deja Brew pasta poster featuring plated pasta dishes" height={1041} sizes="(max-width: 760px) 100vw, 40vw" src="/images/pasta-poster.png" width={936} />
+            </Link>
+            <h3>Creamy Pasta</h3>
+            <p>Indulge in our creamy, savory pasta, tossed in a rich and flavorful sauce with every bite. Comforting, satisfying, and simply irresistible.</p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="about-title" className="about-section reference-about" id="about">
+        <div className="reference-about__heading"><h2 id="about-title">About Us</h2><p>Welcome to Deja Brew Café</p></div>
+        <div className="reference-about__copy">
+          <p>Welcome to <strong>Deja Brew Café</strong>, where every cup comes with a little comfort and a lot of good vibes.</p>
+          <p>We&apos;re a cozy coffee shop created for coffee lovers, friends, students, and anyone looking for a relaxing place to slow down and enjoy the moment. From freshly brewed coffee to delicious treats, we believe that the best memories can start with something as simple as a good cup of coffee.</p>
+          <p>Whether you&apos;re catching up with friends, working on your next big idea, or simply taking a well-deserved break, <strong>Deja Brew Café is your place to pause, sip, and enjoy.</strong></p>
+        </div>
+        <p className="reference-about__tagline"><strong>Good coffee. Good moments. Déjà brew.</strong></p>
       </section>
 
       <section className="visit-band"><p>Good coffee. Good company. No hurry.</p><Link className="button button--dark" href="/order">Order for pickup <ArrowUpRight aria-hidden="true" size={16} /></Link></section>
       <footer className="site-footer">
         <Link aria-label="NÉST Coffee home" className="brand brand--footer" href="/"><span className="brand__mark">N</span><span className="brand__name">NÉST <small>coffee</small></span></Link>
-        <p>Good things, made slowly.</p><span>© 2026 NÉST Coffee · La Union</span>
+        <p>Good things, made slowly.</p><span className="site-footer__copyright">© 2026 NÉST Coffee</span>
+        <div aria-label="Social media" className="site-footer__socials">
+          <span aria-label="Facebook" role="img"><FaFacebookF aria-hidden="true" size={18} /></span>
+          <span aria-label="Instagram" role="img"><FaInstagram aria-hidden="true" size={20} /></span>
+        </div>
       </footer>
     </main>
   );

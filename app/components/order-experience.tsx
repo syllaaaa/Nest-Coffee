@@ -9,6 +9,7 @@ import SiteHeader from "./site-header";
 
 type DrinkSize = "12oz" | "16oz";
 type DrinkTemp = "Hot" | "Cold";
+type PaymentMethod = "GCash" | "Cash";
 type CartItem = {
   productId: string;
   quantity: number;
@@ -35,6 +36,8 @@ export default function OrderExperience() {
   const [selectedOptions, setSelectedOptions] = useState<Record<string, { size: DrinkSize; temp: DrinkTemp }>>({});
   const [orderPlaced, setOrderPlaced] = useState(false);
   const [confirmationName, setConfirmationName] = useState("");
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("Cash");
+  const [confirmationPayment, setConfirmationPayment] = useState<PaymentMethod>("Cash");
   const displayedProducts = activeCategory === "All" ? products : products.filter((product) => product.category === activeCategory);
   const cartItems = Object.entries(cart).flatMap(([key, cartItem]) => {
     const product = products.find((item) => item.id === cartItem.productId);
@@ -94,6 +97,7 @@ export default function OrderExperience() {
     if (itemCount === 0) return;
     const formData = new FormData(event.currentTarget);
     setConfirmationName(String(formData.get("name") ?? "friend"));
+    setConfirmationPayment(paymentMethod);
     setOrderPlaced(true);
   }
 
@@ -165,13 +169,24 @@ export default function OrderExperience() {
           <form className="checkout-form" onSubmit={placeOrder}>
             <label htmlFor="customer-name">Name</label><input autoComplete="name" id="customer-name" name="name" placeholder="Your name" required />
             <label htmlFor="order-type">Enjoy it</label><select defaultValue="Pickup" id="order-type" name="orderType"><option>Pickup</option><option>Dine in</option></select>
+            <fieldset className="payment-method">
+              <legend>Payment method</legend>
+              <div className="payment-method__options">
+                {(["GCash", "Cash"] as const).map((method) => (
+                  <label className={paymentMethod === method ? "payment-method__option payment-method__option--active" : "payment-method__option"} key={method}>
+                    <input checked={paymentMethod === method} name="paymentMethod" onChange={() => setPaymentMethod(method)} type="radio" value={method} />
+                    <span>{method}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
             <button className="button button--dark checkout-button" disabled={itemCount === 0} type="submit">Place order <ArrowUpRight aria-hidden="true" size={16} /></button>
-            {orderPlaced ? <p aria-live="polite" className="order-confirmation">Order noted, {confirmationName}. We’ll have it ready soon.</p> : null}
-            <p className="checkout-note">Payment is taken at the cafe.</p>
+            {orderPlaced ? <p aria-live="polite" className="order-confirmation">Order noted, {confirmationName}. Payment: {confirmationPayment}. We’ll have it ready soon.</p> : null}
+            <p className="checkout-note">Pay at the cafe using GCash or cash.</p>
           </form>
         </aside>
       </div>
-      <footer className="site-footer site-footer--order"><Link className="brand brand--footer" href="/"><span className="brand__mark">N</span><span className="brand__name">NÉST <small>coffee</small></span></Link><p>Good things, made slowly.</p><span>© 2026 NÉST Coffee · La Union</span></footer>
+      <footer className="site-footer site-footer--order"><Link className="brand brand--footer" href="/"><span className="brand__mark">N</span><span className="brand__name">NÉST <small>coffee</small></span></Link><p>Good things, made slowly.</p><span>© 2026 NÉST Coffee</span></footer>
     </main>
   );
 }
